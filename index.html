@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050c17">
+  <meta name="description" content="An interactive 3D scientific explainer of bevacizumab and how it intercepts VEGF-A to inhibit VEGF-driven tumour angiogenesis.">
+  <title>The Signal Intercept | Bevacizumab Explained</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23071426'/%3E%3Cpath d='M16 25V16M16 16L9 8M16 16L23 8' stroke='%232ee4f5' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='9' cy='8' r='2.5' fill='%232ee4f5'/%3E%3Ccircle cx='23' cy='8' r='2.5' fill='%238b6eff'/%3E%3C/svg%3E">
+  <link rel="preload" as="image" type="image/webp" href="assets/hero-antibody.webp">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- ===================== STICKY HEADER ===================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#top" class="brand" aria-label="Signal Intercept — Back to top">
+        <span class="brand-badge" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M12 20V12M12 12L6 5M12 12L18 5" stroke="#2ee4f5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="6" cy="5" r="2" fill="#2ee4f5" />
+            <circle cx="18" cy="5" r="2" fill="#a78bfa" />
+          </svg>
+        </span>
+        <span>Signal Intercept</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#problem">The problem</a>
+        <a href="#molecule">The molecule</a>
+        <a href="#mechanism">Mechanism</a>
+        <a href="#treatment">Administration</a>
+        <a href="#takeaway">Key insights</a>
+        <a href="#references">Sources</a>
+      </nav>
+
+      <button type="button" class="menu-toggle" id="openMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navOverlay">
+        <span class="hamburger" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Full-screen Navigation Overlay -->
+  <nav class="nav-overlay" id="navOverlay" aria-label="Section navigation" aria-hidden="true" inert>
+    <button type="button" class="nav-close" id="closeMenuBtn" aria-label="Close navigation menu">&times;</button>
+    <ul class="nav-list">
+      <li><a href="#problem"><span class="nav-num">01</span>The Problem</a></li>
+      <li><a href="#molecule"><span class="nav-num">02</span>The Molecule</a></li>
+      <li><a href="#mechanism"><span class="nav-num">03</span>Mechanism</a></li>
+      <li><a href="#treatment"><span class="nav-num">04</span>Treatment</a></li>
+      <li><a href="#takeaway"><span class="nav-num">05</span>Takeaway</a></li>
+      <li><a href="#references"><span class="nav-num">06</span>References</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===================== MAIN CONTENT ===================== -->
+  <main id="top">
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" id="hero">
+      <canvas class="hero-particles" id="heroParticles" aria-hidden="true"></canvas>
+      <div class="hero-ambient-glow" aria-hidden="true"></div>
+
+      <div class="container hero-grid" id="main-content" tabindex="-1">
+        <div class="hero-copy">
+          <p class="hero-eyebrow">A MOLECULE EXPLAINER &middot; TARGETED BIOLOGY</p>
+          <h1 class="hero-title">
+            <span class="line-solid">The Signal</span>
+            <span class="line-accent">Intercept</span>
+          </h1>
+          <p class="hero-drug">Bevacizumab</p>
+          <p class="hero-sub">Blocking the signals that help tumours grow.</p>
+          <p class="hero-desc">
+            A visual 3D guide to how a humanised IgG1 monoclonal antibody intercepts VEGF-A and inhibits VEGF-driven blood-vessel growth.
+          </p>
+          <div class="btn-group">
+            <a href="#problem" class="btn btn-primary">Explore the Science</a>
+            <a href="#mechanism" class="btn btn-secondary">Jump to 3D Mechanism</a>
+          </div>
+          <div class="hero-meta">
+            <span class="hero-meta-chip"><span class="chip-dot chip-dot--cyan" aria-hidden="true"></span>Humanised IgG1 mAb</span>
+            <span class="hero-meta-chip"><span class="chip-dot chip-dot--gold" aria-hidden="true"></span>Target: VEGF-A</span>
+            <span class="hero-meta-chip"><span class="chip-dot chip-dot--violet" aria-hidden="true"></span>Interactive 3D Mechanism</span>
+          </div>
+        </div>
+
+        <!-- Photorealistic 3D Monoclonal Antibody Hero Visual -->
+        <div class="hero-visual">
+          <div class="hero-stage" id="heroStage">
+            <div class="hero-halo" aria-hidden="true"></div>
+            <div class="hero-ring hero-ring--outer" aria-hidden="true"></div>
+            <div class="hero-ring hero-ring--inner" aria-hidden="true"></div>
+            <div class="hero-antibody-wrap" id="heroAntibodyWrap">
+              <picture>
+                <source type="image/webp" srcset="assets/hero-antibody.webp">
+                <img
+                  src="assets/hero-antibody.png"
+                  alt="Conceptual 3D molecular surface model of a humanised IgG1 monoclonal antibody representing Bevacizumab in blue, cyan, and violet"
+                  class="hero-antibody-img"
+                  width="1024"
+                  height="1024"
+                  fetchpriority="high"
+                  decoding="async"
+                >
+              </picture>
+            </div>
+          </div>
+          <span class="hero-stage-caption">Conceptual 3D Protein Model &middot; Not an Atomic Structure</span>
+        </div>
+      </div>
+
+      <button type="button" class="hero-motion-btn" id="heroMotionToggle" aria-label="Pause ambient hero animation">
+        <span class="motion-icon" aria-hidden="true">&#10074;&#10074;</span>
+        <span id="heroMotionLabel">Pause motion</span>
+      </button>
+
+      <div class="scroll-cue" aria-hidden="true">SCROLL</div>
+    </section>
+
+    <!-- ===================== SECTION 01: THE PROBLEM ===================== -->
+    <section class="explainer-section" id="problem">
+      <div class="container">
+        <div class="reveal">
+          <div class="eyebrow">01 &middot; Understanding the Problem</div>
+          <h2 class="section-title">Every growing tumour needs a supply line.</h2>
+          <p class="section-lead">
+            Angiogenesis is the process through which new blood vessels form. Tumours can release VEGF-A, a signalling protein that encourages nearby blood vessels to grow towards them.
+          </p>
+          <p class="section-lead">
+            In a healthy body, angiogenesis heals wounds and restores blood flow. Tumours hijack the same process to feed themselves with the oxygen and nutrients they need to keep growing.
+          </p>
+        </div>
+
+        <figure class="fig-card fig-card--3d reveal">
+          <div class="fig-header">
+            <span class="fig-id">FIG. 01 &mdash; Tumour Angiogenesis</span>
+            <span class="fig-scale">3D Biological Environment &middot; Conceptual &middot; Not to Scale</span>
+          </div>
+
+          <div class="scene-stage scene-stage--16x9" id="problemStage">
+            <picture>
+              <source type="image/webp" srcset="assets/problem-angiogenesis.webp">
+              <img
+                src="assets/problem-angiogenesis.jpg"
+                alt="3D biological visualization showing a warm red and coral tumour cluster on the right releasing glowing orange-gold VEGF-A molecules toward a pink endothelial blood vessel on the left, triggering delicate sprouting capillaries"
+                class="scene-img"
+                width="1344"
+                height="756"
+                loading="lazy"
+                decoding="async"
+              >
+            </picture>
+            <div class="scene-vignette" aria-hidden="true"></div>
+
+            <!-- Interactive Scientific Hotspot Pins (Aligned to 3D artwork landmarks) -->
+            <button type="button" class="hotspot hotspot--vessel" style="left: 19%; top: 28%;" data-target="vessel" aria-expanded="false" aria-describedby="problemCallout">
+              <span class="hotspot-pulse" aria-hidden="true"></span>
+              <span class="hotspot-label">Existing vessel</span>
+            </button>
+            <button type="button" class="hotspot hotspot--sprout" style="left: 42%; top: 51%;" data-target="sprout" aria-expanded="false" aria-describedby="problemCallout">
+              <span class="hotspot-pulse" aria-hidden="true"></span>
+              <span class="hotspot-label">New vessel growth</span>
+            </button>
+            <button type="button" class="hotspot hotspot--vegf" style="left: 55%; top: 18%;" data-target="vegf" aria-expanded="false" aria-describedby="problemCallout">
+              <span class="hotspot-pulse" aria-hidden="true"></span>
+              <span class="hotspot-label">VEGF-A signal</span>
+            </button>
+            <button type="button" class="hotspot hotspot--tumour" style="left: 78%; top: 44%;" data-target="tumour" aria-expanded="false" aria-describedby="problemCallout">
+              <span class="hotspot-pulse" aria-hidden="true"></span>
+              <span class="hotspot-label">Tumour cluster</span>
+            </button>
+
+            <div class="stage-callout" id="problemCallout" role="status" aria-live="polite">
+              <strong id="problemCalloutTitle">Explore the environment</strong>
+              <p id="problemCalloutText">Select any glowing marker above to learn how tumours signal nearby blood vessels to build a new supply line.</p>
+            </div>
+          </div>
+
+          <div class="fig-legend">
+            <span class="legend-chip"><span class="swatch swatch--tumour"></span>Tumour cells (warm red, coral &amp; amber)</span>
+            <span class="legend-chip"><span class="swatch swatch--vegf"></span>VEGF-A signalling protein (orange &amp; gold)</span>
+            <span class="legend-chip"><span class="swatch swatch--endo"></span>Existing endothelial blood vessel (pink &amp; red)</span>
+            <span class="legend-chip"><span class="swatch swatch--sprout-rose"></span>Sprouting capillary growth</span>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================== SECTION 02: MEET THE MOLECULE ===================== -->
+    <section class="explainer-section" id="molecule">
+      <div class="container">
+        <div class="reveal">
+          <div class="eyebrow">02 &middot; Meet the Molecule</div>
+          <h2 class="section-title">Meet Bevacizumab.</h2>
+        </div>
+
+        <div class="split-grid molecule-layout">
+          <div class="info-stack reveal">
+            <div class="info-item">
+              <span class="info-num">01</span>
+              <div>
+                <h3>A humanised monoclonal IgG1 antibody</h3>
+                <p>A laboratory-made protein modelled on the Y-shaped antibodies of the human immune system, built from paired heavy and light chains.</p>
+              </div>
+            </div>
+            <div class="info-item">
+              <span class="info-num">02</span>
+              <div>
+                <h3>A targeted biological medicine</h3>
+                <p>It selectively binds VEGF-A. Because it is given by IV infusion, its action is systemic &mdash; it can bind VEGF-A wherever the protein is accessible.</p>
+              </div>
+            </div>
+            <div class="info-item">
+              <span class="info-num">03</span>
+              <div>
+                <h3>Its molecular target is VEGF-A</h3>
+                <p>Notice the visual contrast in FIG. 02: the large blue, cyan, and violet antibody is built to recognise the compact orange-gold VEGF-A dimer.</p>
+              </div>
+            </div>
+            <div class="info-item">
+              <span class="info-num">04</span>
+              <div>
+                <h3>It binds VEGF-A &mdash; not its receptors</h3>
+                <p>By gripping VEGF-A, it prevents the protein from activating VEGF receptors on endothelial cells. The antibody never binds VEGFR-1 or VEGFR-2.</p>
+              </div>
+            </div>
+          </div>
+
+          <figure class="fig-card fig-card--3d reveal" style="margin-top: 0;">
+            <div class="fig-header">
+              <span class="fig-id">FIG. 02 &mdash; Antibody Structure</span>
+              <span class="fig-scale">Conceptual 3D Illustration &middot; Not an Atomic Model</span>
+            </div>
+
+            <div class="molecule-legend" role="group" aria-label="Highlight antibody structural regions">
+              <button type="button" class="mol-key" data-part="fab" aria-pressed="false">
+                <strong>Fab arms</strong>
+                <span>Two identical arms (heavy + light chains) that clamp onto VEGF-A</span>
+              </button>
+              <button type="button" class="mol-key" data-part="tips" aria-pressed="false">
+                <strong>Binding tips</strong>
+                <span>Variable contact regions that grip soluble VEGF-A dimers</span>
+              </button>
+              <button type="button" class="mol-key" data-part="hinge" aria-pressed="false">
+                <strong>Hinge region</strong>
+                <span>Flexible twin strands linked by disulfide bridges</span>
+              </button>
+              <button type="button" class="mol-key" data-part="fc" aria-pressed="false">
+                <strong>Fc region</strong>
+                <span>Human IgG1 constant stem &mdash; the antibody's stable backbone</span>
+              </button>
+            </div>
+
+            <div class="mol-stage" id="molStage">
+              <picture>
+                <source type="image/webp" srcset="assets/molecule-bevacizumab.webp">
+                <img
+                  src="assets/molecule-bevacizumab.jpg"
+                  alt="Front-facing conceptual 3D molecular surface and ribbon model of Bevacizumab showing royal blue and violet heavy chains, cyan outer light chains, central hinge bridges, Fc stem, and a small contrasting orange-gold VEGF-A dimer hovering near the left binding tip"
+                  class="mol-img"
+                  width="1152"
+                  height="864"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </picture>
+
+              <!-- Interactive Anatomical Highlight Rings -->
+              <div class="mol-callout-layer" aria-hidden="true">
+                <!-- VEGF-A visual distinction badge -->
+                <span class="mol-static-tag" style="left: 16%; top: 9%;">VEGF-A dimer</span>
+                <span class="mol-ring mol-ring--vegf" data-part="vegf" style="left: 17%; top: 19%; width: 12%; height: 15%;"></span>
+
+                <!-- Binding tips -->
+                <span class="mol-ring" data-part="tips" style="left: 28%; top: 27%; width: 15%; height: 18%;"></span>
+                <span class="mol-ring" data-part="tips" style="left: 72%; top: 27%; width: 15%; height: 18%;"></span>
+
+                <!-- Fab arms -->
+                <span class="mol-ring mol-ring--oval" data-part="fab" style="left: 33%; top: 37%; width: 29%; height: 24%; transform: translate(-50%,-50%) rotate(38deg);"></span>
+                <span class="mol-ring mol-ring--oval" data-part="fab" style="left: 67%; top: 37%; width: 29%; height: 24%; transform: translate(-50%,-50%) rotate(-38deg);"></span>
+
+                <!-- Hinge -->
+                <span class="mol-ring" data-part="hinge" style="left: 50%; top: 49%; width: 13%; height: 13%;"></span>
+
+                <!-- Fc region -->
+                <span class="mol-ring mol-ring--oval" data-part="fc" style="left: 50%; top: 73%; width: 23%; height: 34%;"></span>
+              </div>
+            </div>
+
+            <div class="fig-legend fig-legend--compact">
+              <span class="legend-chip"><span class="swatch swatch--heavy"></span>Heavy chains (blue &amp; violet)</span>
+              <span class="legend-chip"><span class="swatch swatch--light"></span>Light chains (cyan)</span>
+              <span class="legend-chip"><span class="swatch swatch--vegf"></span>VEGF-A target (orange-gold)</span>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SECTION 03: MECHANISM OF ACTION (REAL-TIME 3D) ===================== -->
+    <section class="explainer-section explainer-section--mech" id="mechanism">
+      <div class="container">
+        <div class="reveal">
+          <div class="eyebrow">03 &middot; Mechanism of Action &middot; Interactive 3D</div>
+          <h2 class="section-title">Interrupting the signal.</h2>
+          <p class="section-lead">
+            Explore the VEGF-A pathway in real-time 3D. Switch between both scenarios, drag to inspect the protein structures, or zoom straight to receptor binding and antibody interception.
+          </p>
+        </div>
+
+        <div class="toggle-wrap reveal">
+          <div class="segmented-toggle" role="tablist" aria-label="Compare VEGF signalling without and with Bevacizumab">
+            <button type="button" class="seg-btn" id="btnWithout" role="tab" aria-selected="true" tabindex="0">
+              <span class="seg-indicator" aria-hidden="true"></span>
+              Scene A: Without Bevacizumab
+            </button>
+            <button type="button" class="seg-btn" id="btnWith" role="tab" aria-selected="false" tabindex="-1">
+              <span class="seg-indicator" aria-hidden="true"></span>
+              Scene B: With Bevacizumab
+            </button>
+          </div>
+        </div>
+
+        <figure class="fig-card fig-card--3d mech-card perf-cv state-active reveal" id="mechCard">
+          <div class="fig-header">
+            <span class="fig-id">FIG. 03 &mdash; Real-Time 3D Molecular Simulation</span>
+            <span class="fig-scale">Interactive WebGL &middot; Conceptual &middot; Not to Scale</span>
+          </div>
+
+          <div class="mech-top-bar">
+            <p class="mech-summary-copy" id="mechSummaryCopy">
+              VEGF-A binds VEGFR-1 and VEGFR-2 on endothelial cells. VEGFR-2 is the primary pro-angiogenic signalling receptor, while VEGFR-1 plays regulatory roles.
+            </p>
+            <span class="status-pill" id="mechStatusPill" role="status" aria-live="polite">
+              <span class="dot" aria-hidden="true"></span>
+              <span id="mechStatusText">Growth Signal &middot; Active</span>
+            </span>
+          </div>
+
+          <!-- Real-Time Interactive Three.js 3D Viewport -->
+          <div class="mech3d-shell">
+            <div
+              class="mech3d-host"
+              id="mechanism3dHost"
+              role="region"
+              aria-label="Interactive 3D molecular scene showing tumour cells releasing VEGF-A dimers toward VEGFR-1 and VEGFR-2 receptors, and Bevacizumab intercepting VEGF-A when switched to Scene B"
+            ></div>
+
+            <!-- 3D Projected Scientific Label Layer -->
+            <div class="mech3d-labels" id="mech3dLabels" aria-hidden="true"></div>
+
+            <!-- Top-left unobtrusive interaction badge -->
+            <div class="mech3d-hint" aria-hidden="true">
+              <span class="hint-icon">&#10023;</span> Drag to rotate 3D
+            </div>
+
+            <!-- Live narrative step ribbon inside viewport bottom -->
+            <div class="mech3d-phase-bar">
+              <span class="mech3d-phase-dot" aria-hidden="true"></span>
+              <p id="mech3dPhaseText">VEGF-A binds VEGFR-1 (regulatory) and VEGFR-2 (primary pro-angiogenic receptor).</p>
+            </div>
+          </div>
+
+          <!-- Interactive 3D Controls Bar -->
+          <div class="mech3d-controls">
+            <div class="mech3d-control-group" role="group" aria-label="Camera viewpoints">
+              <span class="ctrl-label">Camera</span>
+              <button type="button" class="ctrl-btn is-active" data-cam="overview">Overview</button>
+              <button type="button" class="ctrl-btn" data-cam="receptors">Receptors</button>
+              <button type="button" class="ctrl-btn" data-cam="capture">Antibody Capture</button>
+            </div>
+            <div class="mech3d-control-group">
+              <button type="button" class="ctrl-btn" id="mechPlayBtn">Pause</button>
+              <button type="button" class="ctrl-btn" id="mechLabelsBtn" aria-pressed="true">Labels On</button>
+            </div>
+          </div>
+
+          <!-- Colour Legend matching the 3D WebGL Scene -->
+          <div class="fig-legend">
+            <span class="legend-chip"><span class="swatch swatch--tumour"></span>Tumour cluster (stays intact)</span>
+            <span class="legend-chip"><span class="swatch swatch--vegf"></span>VEGF-A dimers (orange / gold)</span>
+            <span class="legend-chip"><span class="swatch swatch--antibody"></span>Bevacizumab IgG1 (blue / cyan / violet)</span>
+            <span class="legend-chip"><span class="swatch swatch--endo"></span>Endothelial cell layer (pink / red)</span>
+            <span class="legend-chip"><span class="swatch swatch--sprout"></span>VEGFR-2 signalling &amp; sprout</span>
+          </div>
+
+          <div class="fig-caption-bar">
+            <p id="mechCaptionText">
+              Scene A &mdash; Without Bevacizumab: VEGF-A dimers move toward and bind VEGFR-1 and VEGFR-2 on endothelial cells. VEGFR-2 is the primary receptor driving pro-angiogenic signalling, supporting endothelial proliferation, migration, and new vessel sprouting.
+            </p>
+            <span class="fig-caption-note">
+              Key accuracy note: Bevacizumab binds VEGF-A &mdash; not VEGFR-1 or VEGFR-2. It does not directly kill tumour cells and does not stop all blood-vessel formation; it inhibits VEGF-driven angiogenesis.
+            </span>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================== SECTION 04: ADMINISTRATION ===================== -->
+    <section class="explainer-section" id="treatment">
+      <div class="container">
+        <div class="reveal">
+          <div class="eyebrow">04 &middot; Administration</div>
+          <h2 class="section-title">From treatment preparation to infusion.</h2>
+          <p class="section-lead">
+            Bevacizumab is administered through intravenous infusion in a clinical setting. Its dose and schedule depend on the specific cancer indication and treatment regimen.
+          </p>
+        </div>
+
+        <div class="split-grid admin-split-grid">
+          <div class="info-stack reveal">
+            <div class="info-item is-step-active">
+              <span class="info-num">01</span>
+              <div>
+                <h3>Prepared and diluted</h3>
+                <p>The solution is prepared under clinical conditions before administration.</p>
+              </div>
+            </div>
+            <div class="info-item">
+              <span class="info-num">02</span>
+              <div>
+                <h3>Delivered by intravenous infusion</h3>
+                <p>Bevacizumab is given through a vein, directly into the bloodstream.</p>
+              </div>
+            </div>
+            <div class="info-item">
+              <span class="info-num">03</span>
+              <div>
+                <h3>Dosed per indication</h3>
+                <p>Dose and schedule depend on the specific cancer indication and treatment regimen.</p>
+              </div>
+            </div>
+          </div>
+
+          <figure class="fig-card fig-card--3d infusion-card perf-cv reveal" id="infusionCard" style="margin-top: 0;">
+            <div class="fig-header">
+              <span class="fig-id">FIG. 04 &mdash; Intravenous Infusion</span>
+              <span class="fig-scale">Interactive 3D &middot; Conceptual</span>
+            </div>
+
+            <div class="inf3d-shell">
+              <div
+                class="inf3d-host"
+                id="infusion3dHost"
+                role="region"
+                aria-label="Interactive 3D medical animation showing prepared Bevacizumab solution inside an IV bag, falling drops in a drip chamber, transparent tubing leading to a peripheral IV cannula on a human forearm, and transitioning into a conceptual bloodstream view with circulating red blood cells and Bevacizumab antibodies"
+              ></div>
+              <div class="inf3d-fade" id="inf3dFade" aria-hidden="true"></div>
+              <div class="inf3d-labels" id="inf3dLabels" aria-hidden="true"></div>
+
+              <div class="inf3d-hint" aria-hidden="true">
+                &#10023; Drag to rotate &middot; Scroll/pinch to zoom
+              </div>
+
+              <div class="inf3d-phase-bar">
+                <p id="inf3dPhaseText">Complete clinical IV infusion setup with prepared Bevacizumab solution.</p>
+                <div class="inf3d-progress" aria-hidden="true">
+                  <span id="inf3dProgressFill"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="inf3d-controls">
+              <div class="inf3d-ctrl-group" role="group" aria-label="Jump to infusion chapter">
+                <button type="button" class="ctrl-btn is-active" data-inf-chapter="setup">IV Setup</button>
+                <button type="button" class="ctrl-btn" data-inf-chapter="drip">Drip Chamber</button>
+                <button type="button" class="ctrl-btn" data-inf-chapter="cannula">Cannula</button>
+                <button type="button" class="ctrl-btn" data-inf-chapter="blood">Bloodstream</button>
+              </div>
+              <div class="inf3d-ctrl-group">
+                <button type="button" class="ctrl-btn" id="infPlayBtn">Pause</button>
+                <button type="button" class="ctrl-btn" id="infReplayBtn">Replay</button>
+                <button type="button" class="ctrl-btn" id="infLabelsBtn" aria-pressed="true">Labels On</button>
+              </div>
+            </div>
+
+            <div class="fig-legend fig-legend--compact">
+              <span class="legend-chip"><span class="swatch swatch--light"></span>IV solution &amp; flow</span>
+              <span class="legend-chip"><span class="swatch swatch--crimson"></span>Red blood cells</span>
+              <span class="legend-chip"><span class="swatch swatch--antibody"></span>Bevacizumab (conceptual)</span>
+            </div>
+          </figure>
+        </div>
+
+        <p class="admin-disclaimer reveal">
+          Conceptual educational visualisation. The IV bag, tubing, forearm cannula, and bloodstream view illustrate clinical IV administration and systemic circulation; exact packaging, dose, and schedule depend on the specific indication and regimen.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== SECTION 05: BEYOND THE SCIENCE ===================== -->
+    <section class="explainer-section" id="takeaway">
+      <div class="container">
+        <div class="reveal">
+          <div class="eyebrow">05 &middot; Beyond the Science</div>
+          <h2 class="section-title">Two things worth knowing.</h2>
+        </div>
+
+        <!-- 3D Biological Comparison Figure -->
+        <figure class="fig-card fig-card--3d reveal">
+          <div class="fig-header">
+            <span class="fig-id">FIG. 05 &mdash; Conventional Chemotherapy vs Anti-VEGF Targeted Therapy</span>
+            <span class="fig-scale">3D Conceptual Comparison &middot; Not to Scale</span>
+          </div>
+
+          <div class="compare-visual">
+            <picture>
+              <source type="image/webp" srcset="assets/beyond-chemo-vs-targeted.webp">
+              <img
+                src="assets/beyond-chemo-vs-targeted.jpg"
+                alt="Side-by-side 3D scientific comparison: on the left, small-molecule chemotherapy spheres acting broadly across dividing coral and amber cells; on the right, circulating blue, cyan, and violet Bevacizumab antibodies selectively binding orange-gold VEGF-A dimers above intact pink endothelial cells"
+                class="scene-img"
+                width="1344"
+                height="756"
+                loading="lazy"
+                decoding="async"
+              >
+            </picture>
+            <div class="compare-labels" aria-hidden="true">
+              <div class="compare-pill compare-pill--left">Conventional Chemotherapy &middot; Dividing cells</div>
+              <div class="compare-pill compare-pill--right">Anti-VEGF Therapy &middot; Systemic VEGF-A binding</div>
+            </div>
+          </div>
+
+          <div class="compare-captions">
+            <div>
+              <h4>Conventional cytotoxic chemotherapy</h4>
+              <p>Can affect rapidly dividing cells broadly throughout the body, rather than exclusively targeting a single extracellular signalling protein.</p>
+            </div>
+            <div>
+              <h4>Anti-VEGF targeted therapy (Bevacizumab)</h4>
+              <p>Administered systemically via IV infusion to circulate throughout the bloodstream and selectively intercept accessible VEGF-A dimers. Often used in combination with other treatments.</p>
+            </div>
+          </div>
+        </figure>
+
+        <div class="cards-2col reveal">
+          <article class="feature-card">
+            <div class="big-num">01</div>
+            <h3>Built to hit one target</h3>
+            <p>
+              Bevacizumab was developed as a targeted therapy against VEGF-A, a key regulator of blood vessel formation.
+            </p>
+            <p>
+              It acts systemically throughout the body after IV infusion &mdash; not solely in one local pocket around a tumour &mdash; recognising VEGF-A wherever the protein is accessible.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="big-num">02</div>
+            <h3>A different kind of medicine</h3>
+            <p>
+              Unlike conventional cytotoxic chemotherapy, Bevacizumab is a monoclonal antibody that targets a specific signalling protein rather than directly targeting rapidly dividing cells.
+            </p>
+            <p class="note-italic">
+              In practice, the two approaches are complementary, not mutually exclusive &mdash; Bevacizumab is commonly used in combination with other cancer treatments.
+            </p>
+          </article>
+        </div>
+
+        <div class="closing-statement reveal">
+          <h2>Sometimes, changing the signal <em>changes the story.</em></h2>
+          <p>
+            Bevacizumab demonstrates how targeting a specific biological signal can inhibit VEGF-driven blood-vessel growth that supports tumour development. It does not directly kill tumour cells.
+          </p>
+          <div class="btn-group" style="justify-content: center;">
+            <a href="#mechanism" class="btn btn-primary">Revisit the 3D Mechanism</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SECTION 06: REFERENCES ===================== -->
+    <section class="explainer-section" id="references">
+      <div class="container">
+        <div class="reveal">
+          <div class="eyebrow">06 &middot; Scientific References</div>
+          <h2 class="section-title">Read the science in full.</h2>
+        </div>
+
+        <div class="ref-list reveal">
+          <a class="ref-card" href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=939b5d1f-9fb2-4499-80ef-0607aa6b114e" target="_blank" rel="noopener noreferrer" data-ref="avastin-pi">
+            <span class="ref-num">01</span>
+            <div>
+              <div class="ref-title">Avastin (bevacizumab) &mdash; U.S. Prescribing Information</div>
+              <div class="ref-source">DailyMed &middot; U.S. National Library of Medicine</div>
+            </div>
+            <span class="ref-arrow" aria-hidden="true">&#8599;</span>
+          </a>
+
+          <a class="ref-card" href="https://www.cancer.gov/publications/dictionaries/cancer-drug/def/bevacizumab" target="_blank" rel="noopener noreferrer" data-ref="nci-bevacizumab">
+            <span class="ref-num">02</span>
+            <div>
+              <div class="ref-title">Bevacizumab</div>
+              <div class="ref-source">National Cancer Institute</div>
+            </div>
+            <span class="ref-arrow" aria-hidden="true">&#8599;</span>
+          </a>
+
+          <a class="ref-card" href="https://www.nature.com/articles/nrd1381" target="_blank" rel="noopener noreferrer" data-ref="ferrara-2004">
+            <span class="ref-num">03</span>
+            <div>
+              <div class="ref-title">Discovery and development of bevacizumab, an anti-VEGF antibody for treating cancer</div>
+              <div class="ref-source">Ferrara et al. &middot; Nature Reviews Drug Discovery (2004)</div>
+            </div>
+            <span class="ref-arrow" aria-hidden="true">&#8599;</span>
+          </a>
+
+          <a class="ref-card" href="https://www.nature.com/articles/nrc909" target="_blank" rel="noopener noreferrer" data-ref="ferrara-2002">
+            <span class="ref-num">04</span>
+            <div>
+              <div class="ref-title">VEGF and the quest for tumour angiogenesis factors</div>
+              <div class="ref-source">Ferrara &middot; Nature Reviews Cancer (2002)</div>
+            </div>
+            <span class="ref-arrow" aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-disclaimer">
+        This explainer simplifies complex biology for a general audience. Illustrations and real-time 3D models are conceptual, not to scale, and do not represent verified atomic molecular structures or commercial drug packaging. It is for internal education only and is not medical advice.
+      </p>
+      <div class="footer-bottom">
+        <div class="footer-brand">
+          Signal Intercept
+          <span>Understanding Bevacizumab</span>
+        </div>
+        <div class="footer-credit">
+          Independent educational design concept; not an official company publication.<br>
+          Educational Design Assignment Prototype &middot; Prepared for Dr. Reddy's Laboratories Internship Evaluation
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts: Self-contained local Three.js 3D simulations + lightweight UI controller -->
+  <script src="js/mechanism-3d.js" defer></script>
+  <script src="js/infusion-3d.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
